@@ -121,7 +121,7 @@ process ExtractPolymorphicPfemp1Reads {
     """
     # Step 1: Extract paired reads where BOTH mates are unmapped to human genome
     subread-align -t 0 -i ${human_genome_reference.baseName} -r ${read1} -R ${read2} --SAMoutput -T ${task.cpus} -o ${sample_name}_human_mapped.sam
-    samtools view -@ ${task.cpus} -f 4 ${sample_name}_human_mapped.sam | \
+    samtools view -@ ${task.cpus} -f 12 ${sample_name}_human_mapped.sam | \
         cut -f1 | sort -u > ${sample_name}_human_both_unmapped_read_ids.txt
 
     [ -s "${sample_name}_human_both_unmapped_read_ids.txt" ] || touch "${sample_name}_human_both_unmapped_read_ids.txt"
@@ -131,14 +131,14 @@ process ExtractPolymorphicPfemp1Reads {
 
     # Step 2: Extract paired reads where BOTH mates are unmapped to pf genome
     subread-align -t 0 -i ${pf_reference.baseName} -r ${sample_name}_human_unmapped_1.fq -R ${sample_name}_human_unmapped_2.fq --SAMoutput -T ${task.cpus} -o ${sample_name}_mapped_pf_novar.sam
-    samtools view -@ ${task.cpus} -f 4 ${sample_name}_mapped_pf_novar.sam | \
+    samtools view -@ ${task.cpus} -f 12 ${sample_name}_mapped_pf_novar.sam | \
         cut -f1 > ${sample_name}_pf_both_unmapped_read_ids.txt
 
     [ -s "${sample_name}_pf_both_unmapped_read_ids.txt" ] || touch "${sample_name}_pf_both_unmapped_read_ids.txt"
 
     # Step 3: Extract paired reads where BOTH mates are mapped to exon 1 DB
     subread-align -t 0 -i ${vardb_exon1_reference.baseName} -r ${sample_name}_human_unmapped_1.fq -R ${sample_name}_human_unmapped_2.fq --SAMoutput -T ${task.cpus}  -o ${sample_name}_var3kb_mapped.sam
-    samtools view -@ ${task.cpus} -f 4 ${sample_name}_var3kb_mapped.sam > ${sample_name}_vardb_both_mapped_read_ids.txt
+    samtools view -@ ${task.cpus} -f 3 ${sample_name}_var3kb_mapped.sam > ${sample_name}_vardb_both_mapped_read_ids.txt
 
     [ -s "${sample_name}_vardb_both_mapped_read_ids.txt" ] || touch "${sample_name}_vardb_both_mapped_read_ids.txt"
 
